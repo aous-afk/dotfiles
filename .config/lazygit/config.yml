@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/jesseduffield/lazygit/master/schema/config.json
+gui:
+  sidePanelWidth: 0.2
+  expandFocusedSidePanel: true
+  showFileTree: true
+  nerdFontsVersion: "3"
+  mouseEvents: true
+  showBranchCommitHash: true
+  splitDiff: auto
+  border: rounded
+  theme:
+      activeBorderColor:
+          - "#5ef1ff"
+      inactiveBorderColor:
+          - "#7b8496"
+      searchingActiveBorderColor:
+          - "#ff5ef1"
+      # optionsTextColor:
+      #     - "#3c4048"
+
+      optionsTextColor:
+          - "#8b949e"    # was #3c4048
+      selectedLineBgColor:
+          - "#161515"    # was #3c4048, slightly lighter than pure black
+      cherryPickedCommitBgColor:
+          - "#2d3139"    # was #3c4048
+      # selectedLineBgColor:
+      #     - "#3c4048"
+      # cherryPickedCommitBgColor:
+      #     - "#3c4048"
+      cherryPickedCommitFgColor:
+          - "#ff5ea0"
+      unstagedChangesColor:
+          - "#ffbd5e"
+      defaultFgColor:
+          - "#ffffff"
+
+git:
+  # pagers:
+  #   - colorArg: always
+  #     pager: delta --dark --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+  pagers:
+    - colorArg: always
+      useConfig: false
+      pager: delta --dark --paging=never --line-numbers
+
+    - colorArg: always
+      pager: diff-so-fancy
+  commit:
+    signOff: false
+    autoWrapCommitMessage: true
+    autoWrapWidth: 72
+  merging:
+    manualCommit: false
+  autoFetch: true
+  autoRefresh: true
+  fetchAll: true
+  branchLogCmd: "git log --graph --color=always --abbrev-commit --decorate --date=relative --oneline {{branchName}} --"
+  diffContextSize: 10
+os:
+  editPreset: nvim
+  shellFunctionsFile: ~/.zshrc # or ~/.bashrc — lets lazygit's : prompt use your aliases
+keybinding:
+  universal:
+    quit: q
+    return: <esc>
+  files:
+    commitChanges: c
+    commitChangesWithEditor: C
+customCommands:
+  - key: "<c-r>"
+    command: "git rebase --interactive --autosquash {{.SelectedLocalBranch.Name}}"
+    context: "localBranches"
+    description: "Autosquash rebase onto branch"
+    loadingText: "Rebasing..."
+  - key: "P"
+    command: "git push --force-with-lease"
+    context: "localBranches"
+    description: "Force push safely"
+
+  - key: "S"
+    command: "git stash push --staged -m '{{input \"Stash name: \"}}'"
+    context: "files"
+    description: "Stash staged changes only"
