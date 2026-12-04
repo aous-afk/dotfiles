@@ -7,7 +7,7 @@
 	"group/hardware",
 	"pulseaudio",
 	"sway/language",
-	"battery",
+	// "battery",
 	"network",
 	"group/group-power",
 	"group/tray"

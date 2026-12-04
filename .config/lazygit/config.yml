@@ -9,43 +9,41 @@ gui:
   splitDiff: auto
   border: rounded
   theme:
-      activeBorderColor:
-          - "#5ef1ff"
-      inactiveBorderColor:
-          - "#7b8496"
-      searchingActiveBorderColor:
-          - "#ff5ef1"
-      # optionsTextColor:
-      #     - "#3c4048"
+    activeBorderColor:
+      - "#5ef1ff"
+    inactiveBorderColor:
+      - "#7b8496"
+    searchingActiveBorderColor:
+      - "#ff5ef1"
+    # optionsTextColor:
+    #     - "#3c4048"
 
-      optionsTextColor:
-          - "#8b949e"    # was #3c4048
-      selectedLineBgColor:
-          - "#161515"    # was #3c4048, slightly lighter than pure black
-      cherryPickedCommitBgColor:
-          - "#2d3139"    # was #3c4048
-      # selectedLineBgColor:
-      #     - "#3c4048"
-      # cherryPickedCommitBgColor:
-      #     - "#3c4048"
-      cherryPickedCommitFgColor:
-          - "#ff5ea0"
-      unstagedChangesColor:
-          - "#ffbd5e"
-      defaultFgColor:
-          - "#ffffff"
-
+    optionsTextColor:
+      - "#8b949e" # was #3c4048
+    selectedLineBgColor:
+      - "#ff5ea0"
+    cherryPickedCommitBgColor:
+      - "#2d3139" # was #3c4048
+    # selectedLineBgColor:
+    #     - "#3c4048"
+    # cherryPickedCommitBgColor:
+    #     - "#3c4048"
+    cherryPickedCommitFgColor:
+      - "#ff5ea0"
+    unstagedChangesColor:
+      - "#ffbd5e"
+    defaultFgColor:
+      - "#ffffff"
 git:
   # pagers:
   #   - colorArg: always
   #     pager: delta --dark --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
-  pagers:
+  diffRenderers:
     - colorArg: always
       useConfig: false
-      pager: delta --dark --paging=never --line-numbers
-
+      command: delta --dark --paging=never --line-numbers
     - colorArg: always
-      pager: diff-so-fancy
+      command: diff-so-fancy
   commit:
     signOff: false
     autoWrapCommitMessage: true
@@ -77,7 +75,6 @@ customCommands:
     command: "git push --force-with-lease"
     context: "localBranches"
     description: "Force push safely"
-
   - key: "S"
     command: "git stash push --staged -m '{{input \"Stash name: \"}}'"
     context: "files"

@@ -22,6 +22,7 @@
 !.zsh/*
 !.zsh/contrib
 !.zsh/contrib/*
+!misc
 !misc/aliases
 # Do ignore the data directory (my construct, it's where completion cache,
 # history etc live)
@@ -29,6 +30,7 @@
 .zsh/data/*
 # Do ignore local/sensitive settings
 .zsh/*local
+.zshrc.local
 # Swapfiles (sigh)
 .zsh/*.swp
 
@@ -50,7 +52,9 @@
 !.config/waybar
 !.config/waybar/*
 
+!.config/alacritty
 !.config/alacritty/*
+.config/alacritty/*.bak
 
 # Ag
 !.agrc

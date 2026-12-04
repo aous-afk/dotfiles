@@ -1,3 +1,4 @@
+alias ls='eza --icons=always -T -L 1 --group-directories-first'
 alias lss="ls -a"
 alias ex="exit"
 alias nm="nvim ."
@@ -9,3 +10,7 @@ alias update='sudo pacman -Syu'
 
 ## git
 alias lg='lazygit'
+
+## Suffix alias
+alias -s json='jless'
+

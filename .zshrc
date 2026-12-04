@@ -40,14 +40,14 @@ export LESS_TERMCAP_se=$'\e[0m'
 export LESS_TERMCAP_so=$'\e[01;33m'
 export LESS_TERMCAP_ue=$'\e[0m'
 export LESS_TERMCAP_us=$'\e[1;4;31m'
-
 export BARTIB_FILE="$HOME/activities.bartib"
 
 source $ZSH/oh-my-zsh.sh
-eval "$(keychain --eval --quiet ~/.ssh/pcarch)"
 bindkey -v
 alias vv='NVIM_APPNAME=nvim-new /home/aous/dev/neovim/nvim-linux-x86_64/bin/nvim'
 # load misc
 source ~/misc/aliases
-
 source /home/aous/.config/broot/launcher/bash/br
+
+# machine-specific config (not tracked)
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
