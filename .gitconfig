@@ -1,7 +1,6 @@
 [user]
-    email = abomarselsyr@gmail.com
     name = Aous Deeb
-    signingkey = ~/.ssh/pcarchCommitSign.pub
+    # email + signingkey are per machine: see ~/.gitconfig.local (included at the end)
 
 [gpg]
     format = ssh
@@ -89,3 +88,8 @@
     side-by-side = true
     line-numbers = true
     dark = true
+
+# Machine-specific overrides (untracked). Must stay last so it wins.
+# Missing file is skipped silently.
+[include]
+    path = ~/.gitconfig.local
