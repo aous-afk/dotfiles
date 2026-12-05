@@ -18,8 +18,14 @@ plugins+=(
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-# Angular CLI completion (skipped where ng isn't installed)
-command -v ng >/dev/null && source <(ng completion script)
+# Angular CLI completion, cached: ng is slow to start (13s on WSL).
+# Skipped where ng isn't installed. Delete the cache file after upgrading ng.
+if command -v ng >/dev/null; then
+  ng_comp="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/ng-completion.zsh"
+  [[ -s $ng_comp ]] || { mkdir -p "${ng_comp:h}"; ng completion script >| "$ng_comp" }
+  source "$ng_comp"
+  unset ng_comp
+fi
 
 source $ZSH/oh-my-zsh.sh
 
