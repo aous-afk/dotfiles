@@ -1,6 +1,5 @@
 [user]
-    name = Aous Deeb
-    # email + signingkey are per machine: see ~/.gitconfig.local (included at the end)
+    # name, email, signingkey are per machine: see ~/.gitconfig.local (included at the end)
 
 [gpg]
     format = ssh

@@ -14,3 +14,13 @@ alias lg='lazygit'
 ## Suffix alias
 alias -s json='jless'
 
+## Csharp
+# run/build/test/watch the fzf-selected project
+alias dotr='dotnet run --project $(find . -name "*.csproj" | fzf)'
+alias dotb='dotnet build $(find . -name "*.csproj" | fzf)'
+alias dott='dotnet test $(find . -name "*.csproj" | fzf)'
+alias dotw='dotnet watch --project $(find . -name "*.csproj" | fzf)'
+
+## zoxide
+command -v zoxide >/dev/null && alias cd='z'
+

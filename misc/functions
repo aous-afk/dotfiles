@@ -1,0 +1,13 @@
+# Shared shell functions, sourced from ~/.zshrc.
+
+# Print the dotnet startup project for this repo: the choice cached by my
+# nvim config (lua/features/dotnet/startup.lua), else pick one with fzf.
+startproj() {
+  local root cache proj
+  root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
+  cache="${XDG_CACHE_HOME:-$HOME/.cache}/nvim/dotnet/$(printf '%s' "$root" | sha256sum | cut -d' ' -f1).startup"
+  [[ -f $cache ]] && proj=$(<"$cache")
+  [[ -f $proj ]] || proj=$(find . -name '*.csproj' | fzf) || return 1
+  printf 'project: %s\n' "$proj" >&2
+  printf '%s\n' "$proj"
+}

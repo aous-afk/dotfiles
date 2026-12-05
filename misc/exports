@@ -1,0 +1,23 @@
+# Shared environment, sourced first from ~/.zshrc.
+# Machine-specific exports go in ~/.zshrc.local.
+
+# Paths: own tools first, mason last so it can't shadow system binaries
+export PATH="$HOME/.local/bin:$HOME/.dotnet/tools:$HOME/.dotnet:$PATH"
+export PATH="$PATH:$HOME/.local/share/nvim/mason/bin"
+
+# Go
+export GOPATH="$HOME/go"
+export PATH="$GOPATH/bin:$PATH"
+
+# Tools
+export EDITOR='nvim --clean'
+export NVM_DIR="$HOME/.nvm"
+
+# Colored man pages
+export LESS_TERMCAP_mb=$'\e[1;32m'
+export LESS_TERMCAP_md=$'\e[1;32m'
+export LESS_TERMCAP_me=$'\e[0m'
+export LESS_TERMCAP_se=$'\e[0m'
+export LESS_TERMCAP_so=$'\e[01;33m'
+export LESS_TERMCAP_ue=$'\e[0m'
+export LESS_TERMCAP_us=$'\e[1;4;31m'
