@@ -1,33 +1,48 @@
-### how to
-- Add alias
-  ``` console
-  dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
-  ```
-- Init bare Repo
-  ``` console
-  git clone --bare git@github.com:aous-afk/dotfiles.git $HOME/.dotfiles
-  ```
-- For the nvim config
-  if there were old files make sure to back them up or delete them
-  ``` console
-  dotfiles submodule init
-  dotfiles submodule update
-  ```
+# dotfiles
 
-### Neo-vim
-  make sure to update the nvim with Lazy
-  ```nvim
-  :Lazy
-  ```
-  and then update
+Bare git repo, `$HOME` is the work tree.
 
-### Tmux
-- Clone tpm
-    ```console
-    git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-    ```
-- Enter tmux and Install the plugins
-    the prefix is ctr + a
-    ```
-    `prefix` + <kbd>I</kbd>
-    ```
+## Setup
+
+```sh
+git clone --bare git@github.com:aous-afk/dotfiles.git $HOME/.dotfiles
+alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
+dotfiles config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"   # bare clones lack this
+dotfiles fetch
+dotfiles checkout main                  # move conflicting files away first
+
+dotfiles submodule update --init        # nvim config
+git -C ~/.config/nvim switch main
+```
+
+## Local files (untracked, optional)
+
+| File | For |
+|---|---|
+| `~/.zshrc.local` | machine-specific env, PATH, aliases |
+| `~/.gitconfig.local` | `user.name`, `user.email`, `user.signingkey` (needed: commits are signed) |
+| `~/.tmux.local.conf` | tmux overrides |
+
+## Configured
+
+- **zsh**: oh-my-zsh, vi mode, zoxide, nvm; `misc/exports`, `misc/aliases`, `misc/functions`
+- **git**: delta, nvim as diff/merge tool, rebase on pull, SSH signing
+- **tmux**: prefix `C-a`, vim-tmux-navigator, resurrect + continuum, tmux-menus
+- **nvim**: submodule → [nvimConfig](https://github.com/aous-afk/nvimConfig)
+- **lazygit, alacritty, broot, sway, waybar, i3, rofi, taskwarrior**
+
+## Needed
+
+```sh
+sudo pacman -S zsh git git-delta neovim tmux lazygit fzf eza zoxide broot jless
+```
+
+- oh-my-zsh + custom plugins: zsh-autosuggestions, zsh-syntax-highlighting, zsh-vi-mode
+- tpm: `git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm`, then `prefix + I`
+- nvm + node, CommitMono Nerd Font
+- nvim: `:Lazy sync` on first start
+
+## Notes
+
+- Never `dotfiles stash -u` / `dotfiles add -A` (work tree is all of `$HOME`).
+- To track a new file, whitelist it **and its parent dir** in `.gitignore`.
