@@ -15,6 +15,10 @@ plugins+=(
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
+source $ZSH/oh-my-zsh.sh
+
+# nvm + ng after oh-my-zsh: nvm's bash_completion runs its own compinit
+# if none ran yet, which would make zsh run compinit twice.
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
@@ -26,8 +30,6 @@ if command -v ng >/dev/null; then
   source "$ng_comp"
   unset ng_comp
 fi
-
-source $ZSH/oh-my-zsh.sh
 
 # edit current command in $EDITOR with ^V (vi normal mode)
 autoload -U edit-command-line
