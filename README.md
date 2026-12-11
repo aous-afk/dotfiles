@@ -27,18 +27,24 @@ git -C ~/.config/nvim switch main
 
 - **zsh**: oh-my-zsh, vi mode, zoxide, nvm; `misc/exports`, `misc/aliases`, `misc/functions`
 - **git**: delta, nvim as diff/merge tool, rebase on pull, SSH signing
-- **tmux**: prefix `C-a`, vim-tmux-navigator, resurrect + continuum, tmux-menus
+- **tmux**: prefix `C-a`, vim-tmux-navigator, resurrect + continuum, tmux-menus; look in `~/.tmux.style.conf` (catppuccin + cyberdream)
 - **nvim**: submodule → [nvimConfig](https://github.com/aous-afk/nvimConfig)
 - **lazygit, alacritty, broot, sway, waybar, i3, rofi, taskwarrior**
 
 ## Needed
 
 ```sh
-sudo pacman -S zsh git git-delta neovim tmux lazygit fzf eza zoxide broot jless
+sudo pacman -S zsh git git-delta neovim tree-sitter-cli tmux lazygit fzf eza zoxide broot jless
 ```
 
 - oh-my-zsh + custom plugins: zsh-autosuggestions, zsh-syntax-highlighting, zsh-vi-mode
 - tpm: `git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm`, then `prefix + I`
+- catppuccin tmux (manual install, not via tpm) + [cyberdream](https://github.com/scottmckendry/cyberdream.nvim) theme:
+  ```sh
+  git clone -b v2.3.2 https://github.com/catppuccin/tmux ~/.config/tmux/plugins/catppuccin/tmux
+  cp cyberdream.conf ~/.config/tmux/plugins/catppuccin/tmux/themes/catppuccin_cyberdream_tmux.conf
+  ```
+  `cyberdream.conf` is from cyberdream.nvim's `extras/tmux/`.
 - nvm + node, CommitMono Nerd Font
 - nvim: `:Lazy sync` on first start
 
@@ -46,3 +52,4 @@ sudo pacman -S zsh git git-delta neovim tmux lazygit fzf eza zoxide broot jless
 
 - Never `dotfiles stash -u` / `dotfiles add -A` (work tree is all of `$HOME`).
 - To track a new file, whitelist it **and its parent dir** in `.gitignore`.
+- tmux theme changes before catppuccin's `run` line (flavor, window style, icons) need `tmux kill-server`; a config reload ignores them (catppuccin uses `set -o`). Changes to `~/.tmux.local.conf` can't override them.
