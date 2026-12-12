@@ -2,6 +2,7 @@ alias ls='eza --icons=always -T -L 1 --group-directories-first'
 alias lss="ls -a"
 alias ex="exit"
 alias nm="nvim ."
+alias cat='bat'
 # dotfiles alias
 alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 alias dfilesgit='lazygit --git-dir=$HOME/.dotfiles --work-tree=$HOME'

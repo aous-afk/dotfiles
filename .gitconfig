@@ -82,7 +82,11 @@
 [interactive]
     diffFilter = delta --color-only
 
+[include]
+    path = ~/.config/delta/themes/cyberdream.gitconfig
+
 [delta]
+    features = cyberdream
     navigate = true
     side-by-side = true
     line-numbers = true

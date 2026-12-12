@@ -26,15 +26,17 @@ git -C ~/.config/nvim switch main
 ## Configured
 
 - **zsh**: oh-my-zsh, vi mode, zoxide, nvm; `misc/exports`, `misc/aliases`, `misc/functions`
-- **git**: delta, nvim as diff/merge tool, rebase on pull, SSH signing
+- **git**: delta (cyberdream theme), nvim as diff/merge tool, rebase on pull, SSH signing
 - **tmux**: prefix `C-a`, vim-tmux-navigator, resurrect + continuum, tmux-menus; look in `~/.tmux.style.conf` (catppuccin + cyberdream)
 - **nvim**: submodule → [nvimConfig](https://github.com/aous-afk/nvimConfig)
-- **lazygit, alacritty, broot, sway, waybar, i3, rofi, taskwarrior**
+- **broot**: modal mode, cyberdream skin, bat preview; keys in [its README](.config/broot/README.md)
+- **bat**: cyberdream theme
+- **lazygit, alacritty, sway, waybar, i3, rofi, taskwarrior**
 
 ## Needed
 
 ```sh
-sudo pacman -S zsh git git-delta neovim tree-sitter-cli tmux lazygit fzf eza zoxide broot jless
+sudo pacman -S zsh git git-delta neovim tree-sitter-cli tmux lazygit fzf eza zoxide broot jless bat python
 ```
 
 - oh-my-zsh + custom plugins: zsh-autosuggestions, zsh-syntax-highlighting, zsh-vi-mode
@@ -47,6 +49,8 @@ sudo pacman -S zsh git git-delta neovim tree-sitter-cli tmux lazygit fzf eza zox
   `cyberdream.conf` is from cyberdream.nvim's `extras/tmux/`.
 - nvm + node, CommitMono Nerd Font
 - nvim: `:Lazy sync` on first start
+- bat: `bat cache --build`, or bat and delta can't find the cyberdream theme
+- broot: `broot --install` creates the `br` launcher that `.zshrc` loads (not tracked)
 
 ## Notes
 

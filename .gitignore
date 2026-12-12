@@ -43,6 +43,12 @@
 !.gitignore
 # My global Git excludes file (acts as a global .gitignore)
 !.gitexcludes
+
+# delta config
+!.config/delta
+!.config/delta/*
+!.config/delta/themes/*
+
 !.tmux.conf
 !.tmux.style.conf
 .tmux.local.conf

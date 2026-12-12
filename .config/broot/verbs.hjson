@@ -27,9 +27,22 @@ verbs: [
     {
         invocation: edit
         shortcut: e
-        key: ctrl-e
+        keys: [ "enter", "ctrl-e" ]
         apply_to: text_file
         execution: "$EDITOR {file}"
+        leave_broot: false
+    }
+    {
+	invocation: view
+        key: alt-v
+	external: "bat --paging=always {file}"
+	leave_broot: false
+    }
+    {
+        invocation: json
+        key: ctrl-alt-o
+        extensions: [ "json" ]
+        external: "jless {file}"
         leave_broot: false
     }
 
@@ -119,22 +132,13 @@ verbs: [
     #     execution: ":focus {git-root}"
     # }
 
-    # A popular set of shortcuts for going up and down:
-    #
+    # Panels and pages (j/k for lines are built in with modal mode)
     {
-        key: ctrl-k
-        execution: ":line_up"
-    }
-    {
-        key: ctrl-j
-        execution: ":line_down"
-    }
-    {
-	key: ctrl-h
+	key: ctrl-alt-h
 	execution: ":panel_left"
     }
     {
-	key: ctrl-l
+	key: ctrl-alt-l
 	execution: ":panel_right"
     }
     {
@@ -154,7 +158,7 @@ verbs: [
     }
     {
 	key: F8
-	execution: "rm {file}"
+	internal: "trash"
 	leave_broot: false
     }
 
