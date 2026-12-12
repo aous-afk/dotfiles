@@ -22,6 +22,7 @@ git -C ~/.config/nvim switch main
 | `~/.zshrc.local` | machine-specific env, PATH, aliases |
 | `~/.gitconfig.local` | `user.name`, `user.email`, `user.signingkey` (needed: commits are signed) |
 | `~/.tmux.local.conf` | tmux overrides |
+| `~/.config/sway/monitors.conf` | `set $fm <output>` and `set $sm <output>`, first and second monitor (needed by sway) |
 
 ## Configured
 
@@ -31,7 +32,7 @@ git -C ~/.config/nvim switch main
 - **nvim**: submodule → [nvimConfig](https://github.com/aous-afk/nvimConfig)
 - **broot**: modal mode, cyberdream skin, bat preview; keys in [its README](.config/broot/README.md)
 - **bat**: cyberdream theme
-- **lazygit, alacritty, sway, waybar, i3, rofi, taskwarrior**
+- **lazygit, alacritty, sway, waybar, rofi, taskwarrior**
 
 ## Needed
 
