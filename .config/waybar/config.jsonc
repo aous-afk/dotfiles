@@ -32,8 +32,6 @@
 	},
 	"actions":  {
 	    "on-click-right": "mode",
-	    "on-scroll-up": "tz_up",
-	    "on-scroll-down": "tz_down",
 	    "on-scroll-up": "shift_up",
 	    "on-scroll-down": "shift_down"
 	}
@@ -93,7 +91,9 @@
     "custom/lock": {
 	"format": "<span font='10'> 󰍁 </span>",
 	"tooltip": false,
-	"on-click": "swaylock -f -F -e -c 000000 "
+	// on release, see custom/sleep
+	"cursor": true,
+	"on-click-release": "sleep 0.5; swaylock -f -F -e -c 000000"
     },
     "custom/reboot": {
 	"format": "<span font='10'> 󰜉 </span>",
@@ -103,7 +103,10 @@
     "custom/sleep": {
 	"format": "<span font='10'>  </span>",
 	"tooltip": false,
-	"on-click": " swayidle -w timeout 300 "
+	// on release + delay: suspending on press leaves the click stuck, and after
+	// wake-up every click on the bar suspends again
+	"cursor": true, // hand cursor; only automatic with on-click
+	"on-click-release": "sleep 1; systemctl suspend"
     },   
     "custom/power": {
 	"format": " ",
@@ -145,14 +148,15 @@
     },
 
     "temperature#gpu": {
-	"thermal-zone": 2,
-	"hwmon-path": ["/sys/class/hwmon/hwmon2/temp1_input", "/sys/class/thermal/thermal_zone0/temp"],
+	// abs path + filename: hwmonN numbers change between boots
+	"hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:01.1/0000:01:00.0/0000:02:00.0/0000:03:00.0/hwmon",
+	"input-filename": "temp1_input",
 	"format": "󰢮 {temperatureC}°C "
     },
 
     "temperature#cpu": {
-	"thermal-zone": 2,
-	"hwmon-path": ["/sys/devices/pci0000:00/0000:00:18.3/hwmon/hwmon5/temp1_input", ""],
+	"hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+	"input-filename": "temp1_input",
 	"format": "   {temperatureC}°C "
     },
 
