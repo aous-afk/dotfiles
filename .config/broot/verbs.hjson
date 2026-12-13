@@ -40,7 +40,7 @@ verbs: [
     }
     {
         invocation: json
-        key: ctrl-alt-o
+        keys: [ "shift-o", "ctrl-alt-o" ]
         extensions: [ "json" ]
         external: "jless {file}"
         leave_broot: false
@@ -134,11 +134,11 @@ verbs: [
 
     # Panels and pages (j/k for lines are built in with modal mode)
     {
-	key: ctrl-alt-h
+	keys: [ "shift-h", "ctrl-alt-h" ]
 	execution: ":panel_left"
     }
     {
-	key: ctrl-alt-l
+	keys: [ "shift-l", "ctrl-alt-l" ]
 	execution: ":panel_right"
     }
     {

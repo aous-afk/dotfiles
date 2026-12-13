@@ -19,7 +19,7 @@ To turn it off, comment out `modal` and `initial_mode`. See https://dystroy.org/
 |---|---|---|
 | `enter`, `ctrl-e` | `:edit`, `:e` | Open the text file in `$EDITOR`; `enter` on a folder still opens the folder |
 | `alt-v` | `:view` | Open the file in `bat`, paged |
-| `ctrl-alt-o` | `:json` | Open the `.json` file in `jless` |
+| `O`, `ctrl-alt-o` | `:json` | Open the `.json` file in `jless` |
 | | `:create {subpath}` | Open a new file in `$EDITOR`, relative to the selected directory |
 | `ctrl-t` | `:terminal` | Open a shell in the current directory; exit to return to broot |
 
@@ -42,6 +42,7 @@ In command mode:
 |---|---|
 | `j` / `k` | Line down / up |
 | `h` / `l` | Parent folder / enter folder |
+| `H` / `L` | Panel left / right (right opens the preview) |
 
 In both modes:
 
@@ -55,6 +56,7 @@ In both modes:
 
 - `alt-<key>`: sway uses Alt as its modifier (`alt-h/j/k/l`, `alt-enter` and others). Check `~/.config/sway/config` before adding one.
 - `ctrl-h/j/k/l`: used by tmux.
+- `ctrl-alt-<key>`: may not reach the terminal on Windows/WSL, where it counts as AltGr. Use `H`, `L` and `O` in command mode there.
 - `ctrl-alt-m`, `ctrl-alt-i`: terminals send these as `alt-enter` and `alt-tab`.
 
 ## Preview
