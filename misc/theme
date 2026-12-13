@@ -1,0 +1,78 @@
+# Cyberdream colors and prompt for zsh, sourced from ~/.zshrc after oh-my-zsh.
+# Palette: https://github.com/scottmckendry/cyberdream.nvim
+typeset -gA cyber=(
+  bg      '#16181a'
+  panel   '#3c4048'
+  grey    '#7b8496'
+  white   '#ffffff'
+  red     '#ff6e5e'
+  orange  '#ffbd5e'
+  yellow  '#f1ff5e'
+  green   '#5eff6c'
+  cyan    '#5ef1ff'
+  blue    '#5ea1ff'
+  purple  '#bd5eff'
+  magenta '#ff5ef1'
+  pink    '#ff5ea0'
+  maroon  '#ffbd5e'  # from the tmux cyberdream theme (@thm_maroon), same as orange
+)
+
+# Prompt: user@host > folder > git branch (green: clean, orange: changes)
+# A red x in front means the last command failed.
+autoload -Uz add-zsh-hook
+setopt prompt_subst
+
+_prompt_build() {
+  # Flat start, slanted cuts like the tmux tabs (slanted start: start=$'\ue0ba')
+  local start='' sep=$'\ue0bc' end=$'\ue0bc' icon=$'\ue0a0' color
+  # Flat with a round end: start='' sep='' end=$'\ue0b4'
+  local dir="%K{$cyber[magenta]}%F{$cyber[panel]}$sep%F{$cyber[bg]} %1~ "   # %~ for the full path
+
+  PROMPT="%F{$cyber[panel]}$start%K{$cyber[panel]}%(?..%F{$cyber[red]} ✘)%F{$cyber[maroon]} %n@%m $dir"
+
+  # The branch goes through psvar (%1v), so odd names are never run as code
+  psvar[1]=
+  if [[ $(git rev-parse --is-inside-work-tree 2>/dev/null) == true ]]; then
+    psvar[1]=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null)
+    color=$cyber[green]
+    [[ -n $(git status --porcelain --ignore-submodules=dirty 2>/dev/null | head -1) ]] && color=$cyber[orange]
+    PROMPT+="%K{$color}%F{$cyber[magenta]}$sep%F{$cyber[bg]} $icon %1v %k%F{$color}$end%f "
+  else
+    PROMPT+="%k%F{$cyber[magenta]}$end%f "
+  fi
+}
+add-zsh-hook precmd _prompt_build
+
+# Command line (zsh-syntax-highlighting)
+typeset -gA ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES[command]="fg=$cyber[blue]"
+ZSH_HIGHLIGHT_STYLES[builtin]="fg=$cyber[blue]"
+ZSH_HIGHLIGHT_STYLES[function]="fg=$cyber[blue]"
+ZSH_HIGHLIGHT_STYLES[alias]="fg=$cyber[cyan]"
+ZSH_HIGHLIGHT_STYLES[suffix-alias]="fg=$cyber[cyan]"
+ZSH_HIGHLIGHT_STYLES[precommand]="fg=$cyber[pink]"
+ZSH_HIGHLIGHT_STYLES[reserved-word]="fg=$cyber[orange]"
+ZSH_HIGHLIGHT_STYLES[unknown-token]="fg=$cyber[red],bold"
+ZSH_HIGHLIGHT_STYLES[path]="fg=$cyber[maroon],underline"
+ZSH_HIGHLIGHT_STYLES[globbing]="fg=$cyber[purple]"
+ZSH_HIGHLIGHT_STYLES[single-hyphen-option]="fg=$cyber[purple]"
+ZSH_HIGHLIGHT_STYLES[double-hyphen-option]="fg=$cyber[purple]"
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]="fg=$cyber[green]"
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]="fg=$cyber[green]"
+ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]="fg=$cyber[green]"
+ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]="fg=$cyber[cyan]"
+ZSH_HIGHLIGHT_STYLES[commandseparator]="fg=$cyber[magenta]"
+ZSH_HIGHLIGHT_STYLES[redirection]="fg=$cyber[magenta]"
+ZSH_HIGHLIGHT_STYLES[comment]="fg=$cyber[grey]"
+
+# Suggestions (zsh-autosuggestions)
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=$cyber[grey]"
+
+# fzf
+export FZF_DEFAULT_OPTS="
+  --color=fg:$cyber[maroon],bg:-1,hl:$cyber[yellow],fg+:$cyber[maroon],bg+:$cyber[panel],hl+:$cyber[yellow]
+  --color=info:$cyber[grey],border:$cyber[grey],prompt:$cyber[blue],pointer:$cyber[magenta]
+  --color=marker:$cyber[green],spinner:$cyber[magenta],header:$cyber[cyan]"
+
+# eza: folders blue, links yellow (same override as nvim and broot), executables green
+export EZA_COLORS="di=1;38;2;94;161;255:ln=38;2;255;255;0:ex=38;2;94;255;108:da=38;2;123;132;150"

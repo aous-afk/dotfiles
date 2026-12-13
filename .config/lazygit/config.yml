@@ -40,7 +40,6 @@ git:
   #     pager: delta --dark --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
   diffRenderers:
     - colorArg: always
-      useConfig: false
       command: delta --dark --paging=never --line-numbers
     - colorArg: always
       command: diff-so-fancy
@@ -71,7 +70,3 @@ customCommands:
     context: "localBranches"
     description: "Autosquash rebase onto branch"
     loadingText: "Rebasing..."
-  - key: "S"
-    command: "git stash push --staged -m '{{input \"Stash name: \"}}'"
-    context: "files"
-    description: "Stash staged changes only"

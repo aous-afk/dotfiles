@@ -1,7 +1,7 @@
 source ~/misc/exports
 export ZSH="$HOME/.oh-my-zsh"
 
-ZSH_THEME="agnoster"
+ZSH_THEME=""  # own prompt and colors: ~/misc/theme
 plugins+=(
     fzf
     git
@@ -14,6 +14,9 @@ plugins+=(
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+# zsh-vi-mode takes ctrl-r in insert mode; give it back to fzf
+zvm_after_init_commands+=('bindkey -M viins "^R" fzf-history-widget')
 
 source $ZSH/oh-my-zsh.sh
 
@@ -42,6 +45,7 @@ command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 # load misc
 source ~/misc/functions
 source ~/misc/aliases
+source ~/misc/theme
 source ~/.config/broot/launcher/bash/br
 
 # machine-specific config (not tracked)

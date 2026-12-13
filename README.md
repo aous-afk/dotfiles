@@ -26,13 +26,59 @@ git -C ~/.config/nvim switch main
 
 ## Configured
 
-- **zsh**: oh-my-zsh, vi mode, zoxide, nvm; `misc/exports`, `misc/aliases`, `misc/functions`
+- **zsh**: oh-my-zsh, vi mode, zoxide, nvm; `misc/exports`, `misc/aliases`, `misc/functions`, `misc/theme` (prompt and cyberdream colors)
 - **git**: delta (cyberdream theme), nvim as diff/merge tool, rebase on pull, SSH signing
 - **tmux**: prefix `C-a`, vim-tmux-navigator, resurrect + continuum, tmux-menus; look in `~/.tmux.style.conf` (catppuccin + cyberdream)
 - **nvim**: submodule → [nvimConfig](https://github.com/aous-afk/nvimConfig)
 - **broot**: modal mode, cyberdream skin, bat preview; keys in [its README](.config/broot/README.md)
 - **bat**: cyberdream theme
 - **lazygit, alacritty, sway, waybar, rofi, taskwarrior**
+
+## Shortcuts
+
+### Shell (fzf)
+
+| Key | Action |
+|---|---|
+| `ctrl-r` | Search command history |
+| `ctrl-t` | Find a file, insert its path |
+| `alt-c` | Find a folder, go there |
+| `**` + `tab` | Complete with a list: `nvim **`, `kill **`, `ssh **` |
+
+In the list: `ctrl-j`/`ctrl-k` move, `tab` marks several, `enter` chooses, `esc` cancels.
+Search: `'abc` exact, `^abc` starts with, `abc$` ends with, `!abc` without.
+
+### tmux (prefix `ctrl-a`)
+
+| Key | Action |
+|---|---|
+| `ctrl-h/j/k/l` | Move between panes and nvim splits (no prefix) |
+| prefix `\|` / `-` | Split side by side / top and bottom |
+| prefix `h/j/k/l` | Resize pane |
+| prefix `m` | Zoom pane |
+| prefix `\` | Menu of tmux actions |
+| prefix `ctrl-s` / `ctrl-r` | Save / restore sessions |
+| prefix `ctrl-l` | Clear screen |
+| prefix `r` | Reload config |
+| prefix `I` | Install plugins |
+
+### sway (`alt`)
+
+| Key | Action |
+|---|---|
+| `alt-enter` | Terminal |
+| `alt-d` / `alt-tab` | Start an app / switch window |
+| `alt-h/j/k/l` | Focus window, with `shift` move it |
+| `alt-f` | Fullscreen |
+| `alt-s` / `alt-w` / `alt-e` | Stacked / tabs / split layout |
+| `alt-shift-space` | Float window |
+| `alt-r` | Resize mode, `esc` leaves |
+| `alt-shift-q` | Close window |
+| `alt-shift-c` | Reload config |
+
+### broot
+
+See [its README](.config/broot/README.md).
 
 ## Needed
 
